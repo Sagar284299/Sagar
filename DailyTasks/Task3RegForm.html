@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        form {
+            width: 420px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 6px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1a252f;
+        }
+
+        #output {
+            width: 420px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<form id="tripForm">
+    <h2>Trip Registration Form</h2>
+    <hr>
+
+    <label>Traveler Name</label>
+    <input type="text" id="name" required>
+
+    <label>Email</label>
+    <input type="email" id="email" required>
+
+    <label>Destination</label>
+    <select id="destination" required>
+        <option value="">Select Destination</option>
+        <option>Araku</option>
+        <option>Goa</option>
+        <option>Manali</option>
+        <option>Ooty</option>
+        <option>Ladakh</option>
+    </select>
+
+    <label>Trip Type</label>
+    <input type="radio" name="tripType" value="Solo" required> Solo
+    <input type="radio" name="tripType" value="Group"> Group
+
+    <label>Number of Days</label>
+    <input type="number" id="days" min="1" max="15" required>
+
+    <label>Number of Travelers</label>
+    <input type="number" id="travelers" min="1" max="10" required>
+
+    <button type="submit">Register Trip</button>
+</form>
+
+<div id="output"></div>
+
+<script>
+    const form = document.getElementById("tripForm");
+    const output = document.getElementById("output");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const destination = document.getElementById("destination").value;
+        const days = document.getElementById("days").value;
+        const travelers = document.getElementById("travelers").value;
+        const tripType = document.querySelector('input[name="tripType"]:checked').value;
+
+        const costPerDay = 2000;
+        const totalCost = days * travelers * costPerDay;
+
+        output.innerHTML = `
+            <h3>Trip Registered Successfully</h3>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Destination:</strong> ${destination}</p>
+            <p><strong>Trip Type:</strong> ${tripType}</p>
+            <p><strong>Days:</strong> ${days}</p>
+            <p><strong>Travelers:</strong> ${travelers}</p>
+            <p><strong>Total Cost:</strong> ₹${totalCost}</p>
+            <p>Confirmation sent to ${email}</p>
+        `;
+    });
+</script>
+
+</body>
+</html>

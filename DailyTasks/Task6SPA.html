@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee SPA</title>
+    <script src="./empRepo.js"></script>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        input, button { margin: 5px; }
+        table { border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid black; padding: 6px; }
+    </style>
+</head>
+
+<body>
+
+<h2>Employee Management</h2>
+
+<div>
+    <input type="number" id="id" placeholder="Employee ID">
+    <input type="text" id="name" placeholder="Name">
+    <input type="text" id="address" placeholder="Address">
+    <input type="number" id="salary" placeholder="Salary">
+</div>
+
+<div>
+    <button onclick="addRec()">Add</button>
+    <button onclick="deleteRec()">Delete</button>
+    <button onclick="updateRec()">Update</button>
+    <button onclick="findRec()">Find</button>
+    <button onclick="display()">Show All</button>
+</div>
+
+<div id="output"></div>
+
+<script>
+    function addRec() {
+        addEmployee({
+            id: Number(id.value),
+            name: name.value,
+            address: address.value,
+            salary: Number(salary.value)
+        });
+        display();
+    }
+
+    function deleteRec() {
+        deleteEmployeeId(Number(id.value));
+        display();
+    }
+
+function updateRec() {
+    const emp = findEmployees(Number(id.value));
+    if (!emp) {
+        output.innerHTML = "Employee not found";
+        return;
+    }
+
+    updateEmployee({
+        id: emp.id,
+        name: name.value.trim() === "" ? emp.name : name.value
+    });
+
+    display();
+}
+
+
+    function findRec() {
+        const emp = findEmployees(Number(id.value));
+        output.innerHTML = emp
+            ? `ID: ${emp.id}, Name: ${emp.name}, Address: ${emp.address}, Salary: ${emp.salary}`
+            : "Employee not found";
+    }
+
+    function display() {
+        const emps = getAllEmployees();
+        if (emps.length === 0) {
+            output.innerHTML = "No employees available";
+            return;
+        }
+
+        let table = `
+            <table>
+                <tr>
+                    <th>ID</th><th>Name</th><th>Address</th><th>Salary</th>
+                </tr>
+        `;
+
+        for (const e of emps) {
+            table += `
+                <tr>
+                    <td>${e.id}</td>
+                    <td>${e.name}</td>
+                    <td>${e.address || ''}</td>
+                    <td>${e.salary || ''}</td>
+                </tr>
+            `;
+        }
+
+        table += `</table>`;
+        output.innerHTML = table;
+    }
+</script>
+
+</body>
+</html>

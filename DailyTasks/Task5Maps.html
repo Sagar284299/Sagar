@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript map() Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 70%;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #eaeaea;
+        }
+    </style>
+</head>
+<body>
+
+    <h2> Convert String Array to Uppercase</h2>
+    <p id="stringOutput"></p>
+
+    <h2> Convert Employee Records to Table Rows</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+        <tbody id="empTable"></tbody>
+    </table>
+
+    <script>
+        // Convert string array to uppercase using map()
+        function convertToUpperCase(arr) {
+            return arr.map(str => str.toUpperCase());
+        }
+
+    //     const fruits = ["apple", "banana", "mango"];
+    //     const upperFruits = convertToUpperCase(fruits);
+
+    //     document.getElementById("stringOutput").innerText = "Uppercase Strings: " + upperFruits.join(", ");
+
+    //     function convertToUpperCase(arr) {
+    //     return arr.map(str => str.toUpperCase());
+    // }
+
+    const inp = prompt("Enter strings separated by commas (e.g., apple,banana,mango)");
+
+    if (inp) {
+        const fruits = inp.split(",").map(item => item.trim());
+
+        const upperFruits = convertToUpperCase(fruits);
+
+        document.getElementById("stringOutput").innerText = "Uppercase Strings: " + upperFruits.join(", ");
+    } else {
+        document.getElementById("stringOutput").innerText = "No input provided.";
+    }
+
+
+        // Convert employee objects to table rows using map()
+        const employees = [
+            { id: 1, name: "Sagar", role: "Developer", salary: 50000 },
+            { id: 2, name: "Alien", role: "Tester", salary: 40000 },
+            { id: 3, name: "Kiran", role: "Manager", salary: 50000 }
+        ];
+
+        function renderEmployeeTable(empArray) {
+            const rows = empArray.map(emp => `
+                <tr>
+                    <td>${emp.id}</td>
+                    <td>${emp.name}</td>
+                    <td>${emp.role}</td>
+                    <td>${emp.salary}</td>
+                </tr>
+            `).join("");
+
+            document.getElementById("empTable").innerHTML = rows;
+        }
+
+        renderEmployeeTable(employees);
+    </script>
+
+</body>
+</html>

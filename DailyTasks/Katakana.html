@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Katakana Test App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background: #f4f4f4;
+        }
+        .kata {
+            font-size: 64px;
+            margin: 20px;
+        }
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .message {
+            margin-top: 15px;
+            font-size: 18px;
+            height: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Katakana Test</h2>
+
+<div class="kata" id="kata"></div>
+
+<input type="text" id="answer" placeholder="Enter romaji">
+<br>
+<button onclick="checkAnswer()">Submit</button>
+
+<div class="message" id="message"></div>
+
+<script>
+    const katakanaList = [
+        { kata: "ア", answer: "a" }, { kata: "イ", answer: "i" },
+        { kata: "ウ", answer: "u" }, { kata: "エ", answer: "e" },
+        { kata: "オ", answer: "o" },
+
+        { kata: "カ", answer: "ka" }, { kata: "キ", answer: "ki" },
+        { kata: "ク", answer: "ku" }, { kata: "ケ", answer: "ke" },
+        { kata: "コ", answer: "ko" },
+
+        { kata: "サ", answer: "sa" }, { kata: "シ", answer: "shi" },
+        { kata: "ス", answer: "su" }, { kata: "セ", answer: "se" },
+        { kata: "ソ", answer: "so" },
+
+        { kata: "タ", answer: "ta" }, { kata: "チ", answer: "chi" },
+        { kata: "ツ", answer: "tsu" }, { kata: "テ", answer: "te" },
+        { kata: "ト", answer: "to" },
+
+        { kata: "ナ", answer: "na" }, { kata: "ニ", answer: "ni" },
+        { kata: "ヌ", answer: "nu" }, { kata: "ネ", answer: "ne" },
+        { kata: "ノ", answer: "no" },
+
+        { kata: "ハ", answer: "ha" }, { kata: "ヒ", answer: "hi" },
+        { kata: "フ", answer: "fu" }, { kata: "ヘ", answer: "he" },
+        { kata: "ホ", answer: "ho" },
+
+        { kata: "マ", answer: "ma" }, { kata: "ミ", answer: "mi" },
+        { kata: "ム", answer: "mu" }, { kata: "メ", answer: "me" },
+        { kata: "モ", answer: "mo" },
+
+        { kata: "ヤ", answer: "ya" }, { kata: "ユ", answer: "yu" },
+        { kata: "ヨ", answer: "yo" },
+
+        { kata: "ラ", answer: "ra" }, { kata: "リ", answer: "ri" },
+        { kata: "ル", answer: "ru" }, { kata: "レ", answer: "re" },
+        { kata: "ロ", answer: "ro" },
+
+        { kata: "ワ", answer: "wa" }, { kata: "ヲ", answer: "wo" },
+        { kata: "ン", answer: "n" }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        document.getElementById("kata").innerText =
+            katakanaList[currentIndex].kata;
+        document.getElementById("answer").value = "";
+        document.getElementById("message").innerText = "";
+    }
+
+    function checkAnswer() {
+        const userAnswer =
+            document.getElementById("answer").value.trim().toLowerCase();
+        const correctAnswer = katakanaList[currentIndex].answer;
+
+        if (userAnswer === correctAnswer) {
+            score++;
+            document.getElementById("message").innerText = "✅ Correct!";
+        } else {
+            document.getElementById("message").innerText =
+                "❌ Mismatch! Correct: " + correctAnswer;
+        }
+
+        currentIndex++;
+
+        if (currentIndex < katakanaList.length) {
+            setTimeout(loadQuestion, 800);
+        } else {
+            setTimeout(() => {
+                alert("Test completed!\nScore: " + score + "/" + katakanaList.length);
+            }, 800);
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>

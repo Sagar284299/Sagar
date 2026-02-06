@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management</title>
+
+    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-3.7.1.min.js"></script>
+
+    <script src="../Javascript/DomManipulationsjs.js"></script>
+
+    <script>
+        const url = "http://localhost:8080/api/employees";
+
+        $(document).ready(function () {
+
+            $("section").hide();
+            $("section").first().show();
+
+            $("nav a").click(function (e) {
+                e.preventDefault();        // used to prevent from jumping to loop or reload the page
+                const index = $(this).index();
+                $("section").eq(index).show().siblings("section").hide();  // eq(index) is used to show the selected section  whereas siblings("section").hide() is used to hide all sections
+                if (index === 0)
+                    fillRecords();
+            });
+
+            $("#btnAdd").click(addRecord);
+            $("#btnUpdate").click(updateRecord);
+        });
+
+        // ADD 
+        function addRecord() {
+            const name = $("#txtName").val();
+            const salary = $("#txtSalary").val();
+
+            const emp = {
+                empName: name,
+                empSalary: salary
+            };
+
+            $.ajax({
+                url: url + "/addEmployee",
+                type: "POST",
+                data: JSON.stringify(emp),
+                contentType: "application/json",
+                success: function () {
+                    alert("Employee added successfully");
+                    $("#txtName").val('');
+                    $("#txtSalary").val('');
+                },
+                error: function () {
+                    alert("Error while adding employee");
+                }
+            });
+        }
+
+        // READ
+        function fillRecords() {
+            $.get(url, function (data) {
+                $("#tblRecords tr:gt(0)").remove();  // used to remove old records to overcome the Redundancy
+
+                data.forEach(emp => {
+                    const row = `
+                        <tr>
+                            <td>${emp.id}</td>
+                            <td>${emp.empName}</td>
+                            <td>${emp.empSalary}</td>
+                            <td>
+                                <button onclick="editRecord(${emp.id})">Edit</button>
+                                <button onclick="deleteRecord(${emp.id})">Delete</button>
+                            </td>
+                        </tr>`;
+                    $("#tblRecords").append(row);
+                });
+            });
+        }
+
+        // DELETE 
+        function deleteRecord(id) {
+            $.ajax({
+                url: url + "/" + id,
+                type: "DELETE",
+                success: function () {
+                    alert("Record deleted");
+                    fillRecords();
+                }
+            });
+        }
+
+        // EDIT 
+        function editRecord(id) {
+            $.get(url + "/" + id, function (data) {
+                $("section").eq(2).show().siblings("section").hide();
+                $("#txtEditId").val(data.id);
+                $("#txtEditName").val(data.empName);
+                $("#txtEditSalary").val(data.empSalary);
+            });
+        }
+
+        function updateRecord() {
+            const id = $("#txtEditId").val();
+
+            const emp = {
+                id: id,
+                empName: $("#txtEditName").val(),
+                empSalary: $("#txtEditSalary").val()
+            };
+
+            $.ajax({
+                url: url + "/" + id,
+                type: "PUT",
+                data: JSON.stringify(emp),
+                contentType: "application/json",
+                success: function () {
+                    alert("Record updated successfully");
+                    fillRecords();
+                }
+            });
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Employee Management</h2>
+
+    <nav>
+        <a href="#">All Employees</a>
+        <a href="#">Add New</a>
+    </nav>
+
+    <hr>
+
+    <div>
+
+        <section>
+            <h3>Employee List</h3>
+            <table id="tblRecords" border="1">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Salary</th>
+                    <th>Actions</th>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Add Employee</h3>
+            <input type="text" id="txtName" placeholder="Enter Name"><br>
+            <input type="number" id="txtSalary" placeholder="Enter Salary"><br>
+            <button id="btnAdd">Add</button>
+        </section>
+
+        <section>
+            <h3>Update Employee</h3>
+            <input type="text" id="txtEditId" disabled><br>
+            <input type="text" id="txtEditName"><br>
+            <input type="number" id="txtEditSalary"><br>
+            <button id="btnUpdate">Save</button>
+        </section>
+    </div>
+
+</body>
+
+</html>

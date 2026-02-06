@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HOF Example</title>
+
+    <script>
+        const numbers=[1,2,3,4,5];
+        const sum=numbers.reduce((acc,curr) =>acc+curr,0);
+        console.log("Sum of two numbers is "+sum);
+
+        const product=numbers.reduce((acc,curr)=>acc*curr,1)
+        console.log("Product of two numbers is "+product)
+
+        //max
+        const max=numbers.reduce((acc,curr)=>{
+            return curr>acc?curr:acc
+        },numbers[0])
+        console.log("Max number is "+max)
+
+        //Min 
+        const min=numbers.reduce((acc,curr)=>{
+            return curr<acc?curr:acc
+        },numbers[0])
+        console.log("Min number is "+min)
+
+
+    </script>
+</head>
+<body>
+</body>
+</html>
